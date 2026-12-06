@@ -1,0 +1,19 @@
+{
+  "name": "나비 · 소현님 데일리 대시보드",
+  "short_name": "나비 대시보드",
+  "description": "소현님을 위해 나비가 챙기는 일정·결제·송년회·구독·관심사 대시보드",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EBF6FF",
+  "theme_color": "#7CC6FE",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

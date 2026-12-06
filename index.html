@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="나비 브리핑" />
+  <meta name="theme-color" content="#89CFF0" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <title>나비 · 소현님 데일리 대시보드</title>
+  <style>
+    :root {
+      --sky: #89CFF0;
+      --sky-light: #EBF7FF;
+      --sky-dot: #D7EEFF;
+      --cream: #FFFDF8;
+      --ink: #24303C;
+      --muted: #697989;
+      --orange: #FF8C42;
+      --orange-soft: #FFF1E6;
+      --danger: #E63946;
+      --danger-soft: #FFE8EA;
+      --mint: #2EC4B6;
+      --border: #D9E8F5;
+      --shadow: 0 8px 24px rgba(55, 105, 145, 0.10);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      color: var(--ink);
+      background-color: var(--sky-light);
+      background-image: radial-gradient(var(--sky-dot) 2px, transparent 2px);
+      background-size: 20px 20px;
+      padding: calc(14px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom));
+      line-height: 1.45;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 253, 248, 0.92);
+      backdrop-filter: blur(10px);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .navi-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--orange-soft);
+      border: 2px solid #FFD0B0;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 22px;
+      color: var(--orange);
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand .sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .weather-pill {
+      text-align: right;
+      background: #F2F9FF;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 7px 11px;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .weather-pill strong { display: block; font-size: 13px; color: #1E5F8A; }
+
+    /* iOS Install Tip */
+    .pwa-tip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #FFF8E7;
+      border: 1.5px dashed #F4C063;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: #6B4E16;
+      margin-bottom: 14px;
+    }
+    .pwa-tip button {
+      border: none;
+      background: transparent;
+      color: #8A6924;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+      padding: 2px 6px;
+    }
+
+    /* Isometric Room Card */
+    .room-card {
+      background: var(--cream);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .room-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      padding: 0 4px;
+    }
+    .room-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #2A4B6A;
+    }
+    .room-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: #F0F7FD;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .iso-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #DCF0FF 0%, #F4FAFF 100%);
+    }
+    .iso-obj {
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .iso-obj:hover, .iso-obj:active {
+      transform: translateY(-4px) scale(1.03);
+      filter: drop-shadow(0 6px 8px rgba(36, 48, 60, 0.18));
+    }
+    .room-bubble {
+      margin-top: 10px;
+      background: var(--orange-soft);
+      border: 1.5px solid #FFD2B3;
+      border-radius: 14px;
+      padding: 9px 13px;
+      font-size: 13px;
+      color: #6B3612;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .room-bubble b { color: #D95D14; }
+
+    /* Urgent Alerts */
+    .urgent-box {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .urgent-card {
+      background: #FFF5F6;
+      border: 2px solid #FFC9CF;
+      border-radius: 18px;
+      padding: 13px 15px;
+      box-shadow: 0 4px 14px rgba(230, 57, 70, 0.08);
+    }
+    .urgent-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .badge-danger {
+      background: var(--danger);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .urgent-card h3 {
+      margin: 4px 0 4px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #8E1B24;
+    }
+    .urgent-card p {
+      margin: 0;
+      font-size: 13px;
+      color: #5E2E33;
+    }
+    .urgent-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #C1121F;
+      text-decoration: none;
+      background: #FFE0E3;
+      padding: 5px 10px;
+      border-radius: 10px;
+    }
+
+    /* Controls: Search & Tabs */
+    .controls {
+      position: sticky;
+      top: calc(6px + env(safe-area-inset-top));
+      z-index: 10;
+      background: rgba(235, 247, 255, 0.90);
+      backdrop-filter: blur(8px);
+      padding: 6px 0 10px;
+      margin-bottom: 6px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--cream);
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+      margin-bottom: 8px;
+    }
+    .search-input:focus { border-color: var(--sky); }
+    .tabs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      border: 1.5px solid var(--border);
+      background: var(--cream);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #2B7BBA;
+      color: #fff;
+      border-color: #2B7BBA;
+    }
+
+    /* Category Cards */
+    .sections {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .cat-card {
+      background: var(--cream);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+    }
+    .cat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .cat-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .count-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #F1F6FA;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .item-list {
+      display: grid;
+      gap: 9px;
+    }
+    .item {
+      background: #F8FBFF;
+      border: 1.5px solid #E3EFFA;
+      border-radius: 14px;
+      padding: 11px 12px;
+    }
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .item-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .item-status {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: #E4F2FE;
+      color: #1D659C;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .item-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .item-link {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #2B7BBA;
+      text-decoration: none;
+    }
+
+    /* Interactive Checklist */
+    .check-card {
+      background: var(--cream);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 4px;
+      border-bottom: 1px dashed #E4EEF7;
+      cursor: pointer;
+    }
+    .check-row:last-of-type { border-bottom: none; }
+    .check-row input {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--orange);
+      cursor: pointer;
+    }
+    .check-row.done span {
+      text-decoration: line-through;
+      color: #9AA8B6;
+    }
+    .add-todo {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .add-todo input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-size: 13px;
+      background: #F9FCFF;
+    }
+    .add-todo button {
+      border: none;
+      background: var(--orange);
+      color: #fff;
+      font-weight: 800;
+      padding: 0 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="navi-badge">ㄴ</div>
+        <div>
+          <h1>소현님 데일리 대시보드</h1>
+          <div class="sub" id="updatedAt">업데이트 확인 중…</div>
+        </div>
+      </div>
+      <div class="weather-pill" id="weatherBox">
+        <strong>순천 날씨</strong>
+        <span>로딩 중</span>
+      </div>
+    </header>
+
+    <div class="pwa-tip" id="pwaTip" style="display:none;">
+      <span>📱 <b>아이폰 홈 화면 추가:</b> 사파리 하단 <b>공유(□↑)</b> → <b>홈 화면에 추가</b>를 누르면 앱처럼 바로 열려요!</span>
+      <button onclick="document.getElementById('pwaTip').style.display='none'">닫기</button>
+    </div>
+
+    <!-- Interactive Isometric Room -->
+    <section class="room-card">
+      <div class="room-header">
+        <div class="room-title">🏡 소현님의 아이소메트릭 방</div>
+        <div class="room-hint">소품을 눌러보세요!</div>
+      </div>
+
+      <svg class="iso-svg" viewBox="0 0 640 370" xmlns="http://www.w3.org/2000/svg" aria-label="소현님의 아이소메트릭 방">
+        <defs>
+          <pattern id="polka" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle cx="11" cy="11" r="2.3" fill="#FFFFFF" opacity="0.55" />
+          </pattern>
+          <linearGradient id="floorGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F7DFC2" />
+            <stop offset="100%" stop-color="#E7C299" />
+          </linearGradient>
+        </defs>
+
+        <!-- Back Left Wall (Sky Blue + Polka Dots) -->
+        <polygon points="320,40 80,155 80,275 320,160" fill="#9BD4FA" stroke="#75B5E0" stroke-width="2" />
+        <polygon points="320,40 80,155 80,275 320,160" fill="url(#polka)" />
+        <!-- Back Right Wall (Soft Cream) -->
+        <polygon points="320,40 560,155 560,275 320,160" fill="#FFF7E8" stroke="#E5D6BC" stroke-width="2" />
+        <!-- Floor -->
+        <polygon points="320,160 560,275 320,355 80,275" fill="url(#floorGrad)" stroke="#CFA87B" stroke-width="2" />
+
+        <!-- Rug (Sky Dot Round-ish Isometric) -->
+        <ellipse cx="320" cy="268" rx="115" ry="44" fill="#BCE3FF" stroke="#85C4F2" stroke-width="2.5" />
+        <ellipse cx="320" cy="268" rx="95" ry="34" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="5 5" />
+
+        <!-- Window on Left Wall -->
+        <g transform="translate(0,0)">
+          <polygon points="145,148 215,114 215,176 145,210" fill="#E3F5FF" stroke="#FFFFFF" stroke-width="4" />
+          <line x1="180" y1="131" x2="180" y2="193" stroke="#FFFFFF" stroke-width="3" />
+          <line x1="145" y1="179" x2="215" y2="145" stroke="#FFFFFF" stroke-width="3" />
+          <circle cx="164" cy="158" r="7" fill="#FFE066" opacity="0.85" />
+        </g>
+
+        <!-- 1. Wall Calendar + Trophy (Party: 송년회) -->
+        <g class="iso-obj" onclick="focusSection('party', '🎉 12월 28일 고메스퀘어 송년회 & 칠넷상패 W5C0696 트로피 준비 중이에요!')">
+          <!-- Calendar -->
+          <polygon points="355,95 405,119 405,168 355,144" fill="#FFFFFF" stroke="#D8C8B8" stroke-width="2" />
+          <polygon points="355,95 405,119 405,132 355,108" fill="#FF7B54" />
+          <text x="380" y="148" text-anchor="middle" font-size="13" font-weight="800" fill="#E63946" transform="skewY(25)">28</text>
+          <!-- Small Shelf + Trophy -->
+          <polygon points="425,142 475,166 463,173 413,149" fill="#C99A6B" stroke="#9E7348" stroke-width="1.5" />
+          <!-- Gold Trophy -->
+          <rect x="438" y="136" width="12" height="5" rx="1" fill="#7C5836" />
+          <path d="M440 120 L448 120 L446 132 L442 132 Z" fill="#FFD166" stroke="#D49B27" stroke-width="1.3" />
+          <circle cx="444" cy="119" r="5" fill="#FFE184" stroke="#D49B27" stroke-width="1.3" />
+        </g>
+
+        <!-- 2. Desk + Laptop (Finance: 금융·세금) -->
+        <g class="iso-obj" onclick="focusSection('finance', '💰 12/20 급여일에 상환 30만 원이 끝나고, 내년 연말정산·종소세 알림도 챙겨뒀어요!')">
+          <!-- Desk legs -->
+          <line x1="155" y1="228" x2="155" y2="264" stroke="#9C714A" stroke-width="4" />
+          <line x1="230" y1="192" x2="230" y2="228" stroke="#9C714A" stroke-width="4" />
+          <line x1="255" y1="210" x2="255" y2="246" stroke="#9C714A" stroke-width="4" />
+          <!-- Desk top -->
+          <polygon points="145,222 225,184 265,204 185,242" fill="#E9C496" stroke="#B5895A" stroke-width="2" />
+          <!-- Laptop -->
+          <polygon points="182,213 215,197 232,206 199,222" fill="#D8E2EC" stroke="#7A8B99" stroke-width="1.5" />
+          <polygon points="182,213 215,197 215,172 182,188" fill="#4A6FA5" stroke="#36537D" stroke-width="1.5" />
+          <polygon points="185,209 212,196 212,176 185,189" fill="#A9DEF9" />
+          <!-- Mug -->
+          <ellipse cx="170" cy="216" rx="5" ry="3" fill="#FF8C42" />
+          <rect x="165" y="210" width="10" height="7" fill="#FF8C42" rx="2" />
+        </g>
+
+        <!-- 3. Parcel Boxes + Delivery Cart (Delivery: 주문·구독) -->
+        <g class="iso-obj" onclick="focusSection('delivery', '📦 올리브영 결제 확인, 타인의 폰 12/18 해지 확인, 번개장터 인형까지 챙기는 중이에요!')">
+          <!-- Big Box -->
+          <polygon points="440,226 480,207 518,225 478,244" fill="#E8B87D" stroke="#B08048" stroke-width="1.5" />
+          <polygon points="440,226 478,244 478,274 440,256" fill="#D5A062" stroke="#B08048" stroke-width="1.5" />
+          <polygon points="478,244 518,225 518,255 478,274" fill="#C48F52" stroke="#B08048" stroke-width="1.5" />
+          <line x1="459" y1="216" x2="498" y2="235" stroke="#FFF4E0" stroke-width="3" />
+          <!-- Small Top Box -->
+          <polygon points="456,198 482,185 505,196 479,209" fill="#F2CA99" stroke="#B08048" stroke-width="1.5" />
+          <polygon points="456,198 479,209 479,227 456,216" fill="#DFB076" stroke="#B08048" stroke-width="1.5" />
+          <polygon points="479,209 505,196 505,214 479,227" fill="#CE9B5E" stroke="#B08048" stroke-width="1.5" />
+        </g>
+
+        <!-- 4. Gift Box & Lucky Capsule Machine (Events: 혜택·발표) -->
+        <g class="iso-obj" onclick="focusSection('events', '🎁 매일 12:01 럭키볼과 12/7 한전·12/11 교육부 발표를 기다리고 있어요!')">
+          <!-- Capsule Machine Base -->
+          <polygon points="365,286 392,273 416,285 389,298" fill="#FF6B9D" stroke="#C94170" stroke-width="1.5" />
+          <polygon points="365,286 389,298 389,318 365,306" fill="#E85386" stroke="#C94170" stroke-width="1.5" />
+          <polygon points="389,298 416,285 416,305 389,318" fill="#D14072" stroke="#C94170" stroke-width="1.5" />
+          <!-- Glass Dome -->
+          <circle cx="390" cy="264" r="19" fill="#E6F7FF" stroke="#85C4F2" stroke-width="2" />
+          <circle cx="384" cy="268" r="5" fill="#FFD166" />
+          <circle cx="395" cy="269" r="5" fill="#72EFDD" />
+          <circle cx="390" cy="259" r="5" fill="#FF9F1C" />
+        </g>
+
+        <!-- 5. Retro Bed / Cushions & Wishlist Mirror (Wishlist: 관심·위시) -->
+        <g class="iso-obj" onclick="focusSection('wishlist', '🛍️ 러브모날 코디 3종이랑 스부×실리카겔, 뚜누 차렵이불 위시리스트 모아뒀어요!')">
+          <!-- Cozy Bed -->
+          <polygon points="225,290 295,256 345,280 275,314" fill="#FFFFFF" stroke="#C6D8E8" stroke-width="2" />
+          <polygon points="225,290 275,314 275,332 225,308" fill="#DCEAF7" stroke="#B6CBE0" stroke-width="1.5" />
+          <polygon points="275,314 345,280 345,298 275,332" fill="#C4DAEE" stroke="#B6CBE0" stroke-width="1.5" />
+          <!-- Sky Polka Blanket -->
+          <polygon points="225,290 272,267 322,291 275,314" fill="#89CFF0" stroke="#62B0D9" stroke-width="1.5" />
+          <circle cx="265" cy="291" r="3" fill="#fff" opacity="0.8" />
+          <circle cx="282" cy="285" r="3" fill="#fff" opacity="0.8" />
+          <circle cx="295" cy="294" r="3" fill="#fff" opacity="0.8" />
+          <!-- Pillow -->
+          <polygon points="282,265 304,254 328,266 306,277" fill="#FFF3B0" stroke="#E0CA6E" stroke-width="1.5" />
+        </g>
+
+        <!-- 6. Navi ("ㄴ" Orange Character in the Center!) -->
+        <g class="iso-obj" onclick="pokeNavi()">
+          <!-- Shadow -->
+          <ellipse cx="322" cy="242" rx="22" ry="9" fill="#85B6D9" opacity="0.45" />
+          <!-- "ㄴ" Body -->
+          <path d="M304 188 L320 188 L320 220 L348 220 L348 236 L304 236 Z" fill="#FF8C42" stroke="#D96B27" stroke-width="2" stroke-linejoin="round" />
+          <!-- Eyes -->
+          <circle cx="309" cy="204" r="2.6" fill="#24303C" />
+          <circle cx="316" cy="204" r="2.6" fill="#24303C" />
+          <circle cx="308.3" cy="203" r="0.9" fill="#FFFFFF" />
+          <circle cx="315.3" cy="203" r="0.9" fill="#FFFFFF" />
+          <!-- Cute Blush -->
+          <ellipse cx="307" cy="210" rx="2.5" ry="1.4" fill="#FF5D8F" opacity="0.55" />
+          <ellipse cx="318" cy="210" rx="2.5" ry="1.4" fill="#FF5D8F" opacity="0.55" />
+        </g>
+      </svg>
+
+      <div class="room-bubble">
+        <span id="naviSay"><b>나비:</b> 방 안 물건이나 나를 눌러봐! 급한 일부터 송년회까지 바로 보여줄게.</span>
+      </div>
+    </section>
+
+    <!-- Urgent Section -->
+    <section class="urgent-box" id="urgentBox"></section>
+
+    <!-- Search & Filter Tabs -->
+    <div class="controls">
+      <input type="search" class="search-input" id="searchInput" placeholder="키워드 검색 (예: 송년회, 트로피, 럭키볼, 결제…)" oninput="renderAll()" />
+      <div class="tabs" id="tabBar"></div>
+    </div>
+
+    <!-- Main Sections -->
+    <section class="sections" id="sectionsBox"></section>
+
+    <!-- Interactive Checklist -->
+    <section class="check-card">
+      <div class="cat-head">
+        <h2>✅ 소현님 오늘 체크리스트</h2>
+        <span class="count-pill" id="checkProgress">0/0</span>
+      </div>
+      <div id="checklistBox"></div>
+      <div class="add-todo">
+        <input type="text" id="newTodoInput" placeholder="할 일 직접 추가하기…" onkeydown="if(event.key==='Enter')addTodo()" />
+        <button onclick="addTodo()">추가</button>
+      </div>
+    </section>
+
+    <footer>
+      나비(ㄴ)가 매일 아침 브리핑마다 자동 업데이트 · GitHub → Netlify
+    </footer>
+  </div>
+
+  <script>
+    const FALLBACK_DATA = {
+      updatedAt: "2026-12-06 18:45 KST",
+      weather: { location: "순천 조례·왕지동", summary: "흐림 후 비 · 15~19°C", air: "미세먼지 좋음" },
+      urgent: [
+        {
+          id: "google-one",
+          badge: "D-3 · 12/9 마감",
+          title: "Google One 200GB 결제 수단 변경",
+          detail: "카카오페이 3,700원 결제 거부 · 현재 133.53GB 사용 중이라 마감 넘기면 Gmail·포토·드라이브가 막혀요.",
+          actionLabel: "나비에게 결제 변경 맡기기"
+        },
+        {
+          id: "google-security",
+          badge: "보안 확인",
+          title: "구글 새벽 로그인 시도 차단 확인",
+          detail: "12/5 01:13 비밀번호를 쓴 로그인 시도가 차단됐어요. 활동 기록 확인 후 비번 변경 권장.",
+          link: "https://myaccount.google.com/notifications",
+          actionLabel: "계정 활동 확인"
+        }
+      ],
+      categories: [],
+      checklist: []
+    };
+
+    let appData = FALLBACK_DATA;
+    let activeTab = "all";
+    const STORAGE_KEY = "navi_sohyeon_checklist_v1";
+
+    // Show iOS Safari install tip when not in standalone mode
+    const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+    if (!isStandalone) {
+      document.getElementById('pwaTip').style.display = 'flex';
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) {
+          appData = await res.json();
+        }
+      } catch (e) {
+        console.warn('Using fallback data', e);
+      }
+      initChecklist();
+      renderAll();
+    }
+
+    function initChecklist() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved && appData.checklist) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData.checklist));
+      }
+    }
+
+    function getChecklist() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || appData.checklist || [];
+      } catch {
+        return appData.checklist || [];
+      }
+    }
+
+    function saveChecklist(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      renderChecklist();
+    }
+
+    function toggleTodo(idx) {
+      const list = getChecklist();
+      list[idx].done = !list[idx].done;
+      saveChecklist(list);
+    }
+
+    function addTodo() {
+      const input = document.getElementById('newTodoInput');
+      const text = input.value.trim();
+      if (!text) return;
+      const list = getChecklist();
+      list.push({ id: 'u_' + Date.now(), text, done: false });
+      input.value = '';
+      saveChecklist(list);
+    }
+
+    function focusSection(catId, msg) {
+      activeTab = catId;
+      document.getElementById('naviSay').innerHTML = `<b>나비:</b> ${msg}`;
+      renderAll();
+      const el = document.getElementById('cat-' + catId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    const naviLines = [
+      "오늘도 내가 뒤에서 다 챙기고 있으니까 편하게 있어!",
+      "12/9 Google One 결제만 잊지 말자, 내가 대신 바꿔줄 수도 있어!",
+      "송년회 트로피 수량이랑 상 이름 정해지면 바로 발주 넣어줄게!",
+      "비 오니까 외출할 땐 우산 꼭 챙겨!"
+    ];
+    let naviIdx = 0;
+    function pokeNavi() {
+      naviIdx = (naviIdx + 1) % naviLines.length;
+      document.getElementById('naviSay').innerHTML = `<b>나비:</b> ${naviLines[naviIdx]}`;
+    }
+
+    function renderAll() {
+      document.getElementById('updatedAt').textContent = `최근 업데이트: ${appData.updatedAt}`;
+      document.getElementById('weatherBox').innerHTML = `<strong>${appData.weather.location}</strong><span>${appData.weather.summary} · ${appData.weather.air}</span>`;
+
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      // Urgent
+      const urgentBox = document.getElementById('urgentBox');
+      if (activeTab === 'all' || activeTab === 'urgent') {
+        const filteredUrgent = (appData.urgent || []).filter(u =>
+          !q || (u.title + ' ' + u.detail).toLowerCase().includes(q)
+        );
+        urgentBox.innerHTML = filteredUrgent.map(u => `
+          <div class="urgent-card">
+            <div class="urgent-top">
+              <span class="badge-danger">${u.badge}</span>
+            </div>
+            <h3>${u.title}</h3>
+            <p>${u.detail}</p>
+            ${u.link ? `<a class="urgent-link" href="${u.link}" target="_blank" rel="noopener">${u.actionLabel} ↗</a>` : ''}
+          </div>
+        `).join('');
+      } else {
+        urgentBox.innerHTML = '';
+      }
+
+      // Tabs
+      const tabs = [
+        { id: 'all', label: '전체 보기' },
+        { id: 'urgent', label: '🚨 급한 일' },
+        ...(appData.categories || []).map(c => ({ id: c.id, label: `${c.icon} ${c.label}` }))
+      ];
+      document.getElementById('tabBar').innerHTML = tabs.map(t => `
+        <button class="tab-btn ${activeTab === t.id ? 'active' : ''}" onclick="activeTab='${t.id}';renderAll()">${t.label}</button>
+      `).join('');
+
+      // Categories
+      const sectionsBox = document.getElementById('sectionsBox');
+      const cats = (appData.categories || []).filter(c => activeTab === 'all' || activeTab === c.id);
+      sectionsBox.innerHTML = cats.map(c => {
+        const items = (c.items || []).filter(it =>
+          !q || (it.title + ' ' + it.meta + ' ' + it.status).toLowerCase().includes(q)
+        );
+        if (q && items.length === 0) return '';
+        return `
+          <article class="cat-card" id="cat-${c.id}">
+            <div class="cat-head">
+              <h2><span>${c.icon}</span> ${c.label}</h2>
+              <span class="count-pill">${items.length}건</span>
+            </div>
+            <div class="item-list">
+              ${items.map(it => `
+                <div class="item">
+                  <div class="item-top">
+                    <div class="item-title">${it.title}</div>
+                    <span class="item-status">${it.status}</span>
+                  </div>
+                  <div class="item-meta">${it.meta}</div>
+                  ${it.link ? `<a class="item-link" href="${it.link}" target="_blank" rel="noopener">바로 열기 ↗</a>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      renderChecklist();
+    }
+
+    function renderChecklist() {
+      const list = getChecklist();
+      const doneCount = list.filter(x => x.done).length;
+      document.getElementById('checkProgress').textContent = `${doneCount}/${list.length}`;
+      document.getElementById('checklistBox').innerHTML = list.map((item, idx) => `
+        <label class="check-row ${item.done ? 'done' : ''}">
+          <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleTodo(${idx})" />
+          <span>${item.text}</span>
+        </label>
+      `).join('');
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
