@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>시안 2 · 레트로 다이어리 & 스크랩북</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+      color: #2D2622;
+      background-color: #FAF3E8;
+      background-image: linear-gradient(#EDE2D2 1px, transparent 1px), linear-gradient(90deg, #EDE2D2 1px, transparent 1px);
+      background-size: 24px 24px;
+      padding: 18px 14px 40px;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    .masthead {
+      text-align: center;
+      border-bottom: 2px dashed #CBBBA7;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .masthead .issue { font-size: 11px; letter-spacing: 0.14em; color: #8A7968; text-transform: uppercase; }
+    .masthead h1 { margin: 4px 0; font-size: 24px; font-weight: 900; letter-spacing: -0.03em; }
+    .masthead .meta { font-size: 12px; color: #7C6E60; }
+
+    /* Arch Polaroid Room Frame */
+    .polaroid {
+      background: #FFFFFF;
+      padding: 14px 14px 18px;
+      border-radius: 140px 140px 18px 18px;
+      box-shadow: 0 12px 24px rgba(70,50,30,0.12);
+      position: relative;
+      margin-bottom: 18px;
+      transform: rotate(-0.6deg);
+    }
+    .tape {
+      width: 82px; height: 22px;
+      background: rgba(137, 207, 240, 0.72);
+      position: absolute; top: -8px; left: 50%; transform: translateX(-50%) rotate(2deg);
+    }
+    .arch-svg {
+      width: 100%; height: auto; display: block;
+      border-radius: 126px 126px 12px 12px;
+      background: linear-gradient(180deg, #CFEAFF 0%, #FFF7EA 100%);
+    }
+    .caption {
+      text-align: center;
+      font-size: 13px;
+      margin-top: 10px;
+      color: #5C4F44;
+      font-weight: 600;
+    }
+
+    /* Sticky Notes & Stamp Cards */
+    .sticker-tabs { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 16px; }
+    .sticker-btn {
+      border: 1.5px solid #2D2622;
+      background: #FFFDF9;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12.5px; font-weight: 700;
+      box-shadow: 2px 2px 0 #2D2622;
+      cursor: pointer;
+    }
+    .sticker-btn.active { background: #FFD166; }
+
+    .scrap-grid { display: grid; gap: 14px; }
+    .memo-note {
+      background: #FFFDF7;
+      border-left: 5px solid #89CFF0;
+      padding: 13px 15px;
+      box-shadow: 3px 4px 12px rgba(60,45,30,0.08);
+      position: relative;
+    }
+    .memo-note.urgent {
+      background: #FFF5F5;
+      border-left-color: #E63946;
+      transform: rotate(0.4deg);
+    }
+    .memo-note.alt { transform: rotate(-0.4deg); border-left-color: #FF8C42; }
+    .memo-kicker {
+      font-size: 11px; font-weight: 800; color: #8A7968;
+      display: flex; justify-content: space-between;
+    }
+    .memo-note h3 { margin: 5px 0 4px; font-size: 15px; font-weight: 800; }
+    .memo-note p { margin: 0; font-size: 13px; color: #5C5048; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="masthead">
+      <div class="issue">SOHYEON DAILY ZINE · NO.01</div>
+      <h1>나비의 스크랩북 ✿</h1>
+      <div class="meta" id="meta">로딩 중…</div>
+    </div>
+
+    <div class="polaroid">
+      <div class="tape"></div>
+      <svg class="arch-svg" viewBox="0 0 600 310" xmlns="http://www.w3.org/2000/svg">
+        <!-- Cozy Vintage Attic Scene -->
+        <circle cx="145" cy="95" r="24" fill="#FFE680" opacity="0.8" />
+        <path d="M80 265 Q300 235 520 265 L520 310 L80 310 Z" fill="#EBD5B8" />
+        <!-- Polka Wallpaper Accent -->
+        <circle cx="440" cy="90" r="4" fill="#fff" opacity="0.8"/><circle cx="470" cy="110" r="4" fill="#fff" opacity="0.8"/>
+        <circle cx="420" cy="120" r="4" fill="#fff" opacity="0.8"/><circle cx="485" cy="80" r="4" fill="#fff" opacity="0.8"/>
+        <!-- Hanging Garland -->
+        <path d="M110 70 Q300 120 490 70" fill="none" stroke="#8A7968" stroke-width="2" stroke-dasharray="4 4"/>
+        <polygon points="180,88 194,88 187,104" fill="#FF8C42"/>
+        <polygon points="240,95 254,95 247,111" fill="#89CFF0"/>
+        <polygon points="350,95 364,95 357,111" fill="#FFD166"/>
+        <polygon points="410,88 424,88 417,104" fill="#FF758F"/>
+        <!-- Vintage Desk & Plant -->
+        <rect x="130" y="190" width="120" height="65" rx="6" fill="#C99A6B" />
+        <rect x="145" y="160" width="46" height="32" rx="4" fill="#2D2622" />
+        <rect x="149" y="164" width="38" height="24" fill="#BCE3FF" />
+        <!-- Hanging Dress / Wishlist -->
+        <path d="M425 140 L455 140 L465 205 L415 205 Z" fill="#FF8FA3" />
+        <line x1="440" y1="120" x2="440" y2="140" stroke="#2D2622" stroke-width="2"/>
+        <!-- Navi Stamp Character -->
+        <g transform="translate(275,180)">
+          <path d="M10 10 L26 10 L26 42 L54 42 L54 58 L10 58 Z" fill="#FF8C42" stroke="#2D2622" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="15" cy="25" r="2.5" fill="#2D2622"/><circle cx="21" cy="25" r="2.5" fill="#2D2622"/>
+        </g>
+      </svg>
+      <div class="caption">시안 2 (레트로 다이어리 &amp; 스크랩북) — 모눈종이 + 아치형 일러스트 + 메모지 감성</div>
+    </div>
+
+    <div class="sticker-tabs" id="tabs"></div>
+    <div class="scrap-grid" id="list"></div>
+  </div>
+  <script>
+    let data = { updatedAt: '', weather: {}, urgent: [], categories: [] };
+    let cur = 'all';
+    function setTab(t) { cur = t; render(); }
+    function render() {
+      document.getElementById('meta').textContent = `${data.updatedAt} · ${data.weather.summary||''}`;
+      const tabList = [{id:'all', label:'전체'}, {id:'urgent', label:'🚨 급한 메모'}, ...(data.categories||[]).map(c=>({id:c.id, label:c.icon+' '+c.label}))];
+      document.getElementById('tabs').innerHTML = tabList.map(t=>`<button class="sticker-btn ${cur===t.id?'active':''}" onclick="setTab('${t.id}')">${t.label}</button>`).join('');
+      let html = '';
+      if (cur==='all'||cur==='urgent') {
+        html += (data.urgent||[]).map(u=>`<div class="memo-note urgent"><div class="memo-kicker"><span>URGENT</span><span>${u.badge}</span></div><h3>${u.title}</h3><p>${u.detail}</p></div>`).join('');
+      }
+      let i = 0;
+      (data.categories||[]).filter(c=>cur==='all'||cur===c.id).forEach(c=>{
+        html += c.items.map(it=>`<div class="memo-note ${(i++%2)?'alt':''}"><div class="memo-kicker"><span>${c.icon} ${c.label}</span><span>${it.status}</span></div><h3>${it.title}</h3><p>${it.meta}</p></div>`).join('');
+      });
+      document.getElementById('list').innerHTML = html;
+    }
+    fetch('./data.json?t='+Date.now()).then(r=>r.json()).then(d=>{data=d; render();});
+  </script>
+</body>
+</html>

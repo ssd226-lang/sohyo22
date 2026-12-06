@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>시안 1 · 몽글몽글 구름 클레이</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+      color: #2A354D;
+      background: linear-gradient(160deg, #D9EEFF 0%, #F4ECFF 52%, #FFF5EC 100%);
+      min-height: 100vh;
+      padding: 18px 14px 40px;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    .hero {
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(16px);
+      border-radius: 36px;
+      padding: 18px 20px;
+      box-shadow: 0 16px 36px rgba(105, 138, 190, 0.16), inset 0 2px 6px rgba(255,255,255,0.9);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .hero-left { display: flex; align-items: center; gap: 12px; }
+    .blob-avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #FFA96B, #FF7A3D);
+      box-shadow: 0 8px 16px rgba(255,122,61,0.32), inset 0 3px 6px rgba(255,255,255,0.5);
+      display: grid; place-items: center;
+      color: #fff; font-weight: 900; font-size: 22px;
+    }
+    .hero h1 { margin: 0; font-size: 18px; font-weight: 800; }
+    .hero .sub { font-size: 12px; color: #71809E; margin-top: 2px; }
+    .weather-chip {
+      background: linear-gradient(145deg, #FFFFFF, #EAF5FF);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #366899;
+      box-shadow: 0 6px 14px rgba(80,130,190,0.12);
+    }
+
+    /* Soft Rounded Room */
+    .room-wrap {
+      background: rgba(255,255,255,0.76);
+      border-radius: 40px;
+      padding: 16px;
+      box-shadow: 0 18px 40px rgba(105, 138, 190, 0.15), inset 0 2px 8px #fff;
+      margin-bottom: 16px;
+    }
+    .room-svg {
+      width: 100%; height: auto; display: block;
+      border-radius: 30px;
+      background: radial-gradient(circle at 50% 25%, #FFFFFF 0%, #E5F3FF 100%);
+    }
+    .obj { cursor: pointer; transition: transform .2s; transform-box: fill-box; transform-origin: center; }
+    .obj:hover, .obj:active { transform: translateY(-5px) scale(1.04); }
+    .navi-pill {
+      margin-top: 10px;
+      background: linear-gradient(135deg, #FFF1E4, #FFE3D3);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 13px;
+      color: #7D411E;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.8);
+    }
+
+    /* Floating Pill Tabs */
+    .pills { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 12px; scrollbar-width: none; }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill {
+      border: none;
+      background: rgba(255,255,255,0.78);
+      color: #5D6C8A;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px; font-weight: 700;
+      box-shadow: 0 6px 14px rgba(100,130,180,0.1);
+      white-space: nowrap; cursor: pointer;
+    }
+    .pill.active {
+      background: linear-gradient(135deg, #6EB8FF, #8E9BFF);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(110,160,255,0.35);
+    }
+
+    /* Clay Bubble Cards */
+    .bubble-list { display: grid; gap: 12px; }
+    .clay-card {
+      background: rgba(255,255,255,0.84);
+      border-radius: 30px;
+      padding: 16px 18px;
+      box-shadow: 0 12px 28px rgba(105, 138, 190, 0.12), inset 0 2px 6px #fff;
+    }
+    .clay-card.urgent {
+      background: linear-gradient(145deg, #FFF3F5, #FFE8EC);
+    }
+    .row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tag {
+      font-size: 11px; font-weight: 800;
+      padding: 5px 11px; border-radius: 999px;
+      background: #E8F3FF; color: #2E6DA4;
+    }
+    .clay-card.urgent .tag { background: #FF5C77; color: #fff; }
+    .clay-title { font-size: 15px; font-weight: 800; margin: 8px 0 4px; }
+    .clay-meta { font-size: 13px; color: #61708E; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-left">
+        <div class="blob-avatar">ㄴ</div>
+        <div>
+          <h1>소현의 구름방</h1>
+          <div class="sub" id="updated">업데이트 중…</div>
+        </div>
+      </div>
+      <div class="weather-chip" id="weather">☁️ 15~19°C</div>
+    </div>
+
+    <div class="room-wrap">
+      <svg class="room-svg" viewBox="0 0 600 330" xmlns="http://www.w3.org/2000/svg">
+        <!-- Soft Curved Room Dish (No sharp square corners!) -->
+        <ellipse cx="300" cy="245" rx="235" ry="72" fill="#F9E7D2" />
+        <ellipse cx="300" cy="238" rx="225" ry="66" fill="#FFF3E4" />
+        <!-- Curved Back Dome Wall -->
+        <path d="M90 220 C90 95, 510 95, 510 220 Q300 175 90 220 Z" fill="#BCE3FF" opacity="0.72" />
+        <!-- Cloud Rug -->
+        <path d="M210 245 Q225 220 260 226 Q295 205 335 224 Q375 220 385 245 Q395 268 355 272 Q305 282 250 272 Q205 268 210 245 Z" fill="#FFFFFF" opacity="0.92" />
+        <!-- Round Window -->
+        <circle cx="205" cy="145" r="34" fill="#EAF7FF" stroke="#FFFFFF" stroke-width="6" />
+        <circle cx="195" cy="136" r="9" fill="#FFE680" />
+        <!-- Soft Bed -->
+        <g class="obj" onclick="setTab('wishlist','🛍️ 몽글몽글 침대 위 위시리스트!')">
+          <rect x="125" y="195" width="105" height="52" rx="24" fill="#9BD4FF" />
+          <rect x="135" y="188" width="40" height="24" rx="12" fill="#FFFFFF" />
+        </g>
+        <!-- Round Table + Laptop -->
+        <g class="obj" onclick="setTab('finance','💰 둥근 테이블에서 금융·세금 챙기는 중!')">
+          <ellipse cx="425" cy="222" rx="46" ry="20" fill="#FFD6A5" />
+          <rect x="408" y="195" width="34" height="22" rx="8" fill="#7CA8FF" />
+        </g>
+        <!-- Trophy Bubble -->
+        <g class="obj" onclick="setTab('party','🎉 12/28 송년회 & 트로피 준비!')">
+          <circle cx="385" cy="135" r="24" fill="#FFF7D6" stroke="#FFE082" stroke-width="3" />
+          <text x="385" y="143" text-anchor="middle" font-size="22">🏆</text>
+        </g>
+        <!-- Lucky Ball -->
+        <g class="obj" onclick="setTab('events','🎁 오늘의 럭키볼 & 발표 일정!')">
+          <circle cx="465" cy="160" r="20" fill="#FFE5F1" stroke="#FFB3D6" stroke-width="3" />
+          <text x="465" y="167" text-anchor="middle" font-size="18">🎁</text>
+        </g>
+        <!-- Chubby Navi -->
+        <g class="obj" onclick="setTab('all','🧡 구름방에선 내가 다 챙겨줄게!')">
+          <rect x="276" y="178" width="48" height="48" rx="22" fill="#FF8C42" />
+          <circle cx="292" cy="198" r="3.2" fill="#2A354D" />
+          <circle cx="308" cy="198" r="3.2" fill="#2A354D" />
+          <ellipse cx="287" cy="205" rx="4" ry="2.2" fill="#FF5D8F" opacity="0.6" />
+          <ellipse cx="313" cy="205" rx="4" ry="2.2" fill="#FF5D8F" opacity="0.6" />
+        </g>
+      </svg>
+      <div class="navi-pill" id="say"><b>나비:</b> 시안 1 (몽글몽글 구름 클레이) — 각진 네모 없이 동글동글한 느낌이야!</div>
+    </div>
+
+    <div class="pills" id="tabs"></div>
+    <div class="bubble-list" id="cards"></div>
+  </div>
+
+  <script>
+    let data = { updatedAt: '', weather: {}, urgent: [], categories: [] };
+    let cur = 'all';
+    function setTab(t, msg) { cur = t; if (msg) document.getElementById('say').innerHTML = '<b>나비:</b> ' + msg; render(); }
+    function render() {
+      document.getElementById('updated').textContent = data.updatedAt || '';
+      if (data.weather.summary) document.getElementById('weather').textContent = '☔ ' + data.weather.summary;
+      const tabList = [{id:'all', label:'전체'}, {id:'urgent', label:'🚨 급한 일'}, ...(data.categories||[]).map(c=>({id:c.id, label:c.icon+' '+c.label}))];
+      document.getElementById('tabs').innerHTML = tabList.map(t=>`<button class="pill ${cur===t.id?'active':''}" onclick="setTab('${t.id}')">${t.label}</button>`).join('');
+      let html = '';
+      if (cur==='all' || cur==='urgent') {
+        html += (data.urgent||[]).map(u=>`<div class="clay-card urgent"><div class="row-top"><span class="tag">${u.badge}</span></div><div class="clay-title">${u.title}</div><div class="clay-meta">${u.detail}</div></div>`).join('');
+      }
+      (data.categories||[]).filter(c=>cur==='all'||cur===c.id).forEach(c=>{
+        html += c.items.map(it=>`<div class="clay-card"><div class="row-top"><span class="tag">${c.icon} ${c.label}</span><span class="tag">${it.status}</span></div><div class="clay-title">${it.title}</div><div class="clay-meta">${it.meta}</div></div>`).join('');
+      });
+      document.getElementById('cards').innerHTML = html;
+    }
+    fetch('./data.json?t='+Date.now()).then(r=>r.json()).then(d=>{data=d; render();});
+  </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>시안 3 · 포켓 다마고치 게임기</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+      background: #98D8FF;
+      color: #1F2A3C;
+      padding: 16px 12px 40px;
+    }
+    .device-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #E3F4FF 0%, #CBEAFF 100%);
+      border-radius: 48px;
+      padding: 18px 16px 24px;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 18px 0 #6EB8E6, 0 26px 40px rgba(30,80,130,0.22);
+    }
+    .speaker {
+      display: flex; justify-content: center; gap: 6px; margin-bottom: 10px;
+    }
+    .speaker span { width: 8px; height: 8px; border-radius: 50%; background: #89C2E6; }
+
+    .screen {
+      background: #FFFDF5;
+      border-radius: 30px;
+      border: 4px solid #3D5A80;
+      padding: 14px;
+      box-shadow: inset 0 4px 10px rgba(0,0,0,0.08);
+      margin-bottom: 14px;
+    }
+    .hud {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; font-weight: 800; color: #3D5A80;
+      margin-bottom: 8px;
+    }
+    .room-stage {
+      width: 100%; height: auto; display: block;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #BDE6FF 0%, #E7F6FF 65%, #FFE7C2 65%, #FFD7A3 100%);
+    }
+    .dialog-box {
+      margin-top: 10px;
+      background: #FFF2CC;
+      border: 2.5px solid #3D5A80;
+      border-radius: 16px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* Jelly Console Buttons */
+    .btn-row {
+      display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .jelly-btn {
+      border: 2.5px solid #3D5A80;
+      background: #FFFFFF;
+      color: #3D5A80;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12.5px; font-weight: 800;
+      box-shadow: 0 4px 0 #3D5A80;
+      cursor: pointer;
+    }
+    .jelly-btn.active {
+      background: #FF9F1C;
+      color: #fff;
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #3D5A80;
+    }
+
+    .quest-list { display: grid; gap: 10px; }
+    .quest {
+      background: #FFFFFF;
+      border: 2.5px solid #3D5A80;
+      border-radius: 22px;
+      padding: 12px 14px;
+    }
+    .quest.boss { background: #FFE8EC; border-color: #D62828; }
+    .quest-top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: #5C728F; }
+    .quest.boss .quest-top { color: #D62828; }
+    .quest-title { font-size: 14.5px; font-weight: 800; margin: 4px 0; }
+    .quest-desc { font-size: 12.5px; color: #4E5E73; }
+  </style>
+</head>
+<body>
+  <div class="device-shell">
+    <div class="speaker"><span></span><span></span><span></span></div>
+
+    <div class="screen">
+      <div class="hud">
+        <span>🧡 NAVI OS v1.0</span>
+        <span id="hudWeather">☔ 15~19°C</span>
+      </div>
+      <svg class="room-stage" viewBox="0 0 500 250" xmlns="http://www.w3.org/2000/svg">
+        <!-- Fluffy Clouds -->
+        <g fill="#FFFFFF" opacity="0.9">
+          <circle cx="95" cy="52" r="18"/><circle cx="115" cy="48" r="22"/><circle cx="136" cy="54" r="16"/>
+          <circle cx="370" cy="46" r="15"/><circle cx="390" cy="44" r="19"/><circle cx="408" cy="49" r="14"/>
+        </g>
+        <!-- Cute House Objects -->
+        <rect x="65" y="135" width="76" height="44" rx="16" fill="#FF8FA3" stroke="#3D5A80" stroke-width="3"/>
+        <text x="103" y="163" text-anchor="middle" font-size="22">🎉</text>
+        <rect x="355" y="135" width="76" height="44" rx="16" fill="#80ED99" stroke="#3D5A80" stroke-width="3"/>
+        <text x="393" y="163" text-anchor="middle" font-size="22">🎁</text>
+        <!-- Center Navi Character -->
+        <g transform="translate(215,105)">
+          <ellipse cx="35" cy="86" rx="28" ry="8" fill="#E6B87A"/>
+          <path d="M12 15 L30 15 L30 55 L64 55 L64 78 L12 78 Z" fill="#FF8C42" stroke="#3D5A80" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="18" cy="34" r="3.5" fill="#1F2A3C"/><circle cx="25" cy="34" r="3.5" fill="#1F2A3C"/>
+          <circle cx="17" cy="33" r="1" fill="#fff"/><circle cx="24" cy="33" r="1" fill="#fff"/>
+        </g>
+      </svg>
+      <div class="dialog-box">💬 시안 3 (포켓 다마고치 게임기) — 둥근 게임기 프레임 안에 퀘스트처럼 보기!</div>
+    </div>
+
+    <div class="btn-row" id="tabs"></div>
+    <div class="quest-list" id="quests"></div>
+  </div>
+  <script>
+    let data = { weather: {}, urgent: [], categories: [] };
+    let cur = 'all';
+    function setTab(t) { cur = t; render(); }
+    function render() {
+      if (data.weather.summary) document.getElementById('hudWeather').textContent = '☔ ' + data.weather.summary;
+      const tabList = [{id:'all', label:'ALL'}, {id:'urgent', label:'🚨 BOSS'}, ...(data.categories||[]).map(c=>({id:c.id, label:c.icon+' '+c.label}))];
+      document.getElementById('tabs').innerHTML = tabList.map(t=>`<button class="jelly-btn ${cur===t.id?'active':''}" onclick="setTab('${t.id}')">${t.label}</button>`).join('');
+      let html = '';
+      if (cur==='all'||cur==='urgent') {
+        html += (data.urgent||[]).map(u=>`<div class="quest boss"><div class="quest-top"><span>URGENT QUEST</span><span>${u.badge}</span></div><div class="quest-title">${u.title}</div><div class="quest-desc">${u.detail}</div></div>`).join('');
+      }
+      (data.categories||[]).filter(c=>cur==='all'||cur===c.id).forEach(c=>{
+        html += c.items.map(it=>`<div class="quest"><div class="quest-top"><span>${c.icon} ${c.label}</span><span>${it.status}</span></div><div class="quest-title">${it.title}</div><div class="quest-desc">${it.meta}</div></div>`).join('');
+      });
+      document.getElementById('quests').innerHTML = html;
+    }
+    fetch('./data.json?t='+Date.now()).then(r=>r.json()).then(d=>{data=d; render();});
+  </script>
+</body>
+</html>
