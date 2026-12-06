@@ -26,10 +26,10 @@
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
       color: var(--ink);
-      background-color: #E7F3FF;
+      background-color: #F4F8FC;
       background-image:
-        radial-gradient(rgba(137, 207, 240, 0.30) 2px, transparent 2px),
-        linear-gradient(160deg, #D9EEFF 0%, #F2ECFF 52%, #FFF4EA 100%);
+        radial-gradient(rgba(137, 195, 235, 0.20) 1.5px, transparent 1.5px),
+        linear-gradient(170deg, #FFFFFF 0%, #F0F6FC 55%, #F8FAFC 100%);
       background-size: 22px 22px, 100% 100%;
       min-height: 100vh;
       padding: calc(14px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom));
@@ -400,7 +400,7 @@
     <!-- 3D Isometric Miniature Room -->
     <div class="room-card">
       <div class="room-stage">
-        <img class="room-img" src="./room.png" alt="소현이와 나비의 3D 아이소메트릭 방" />
+        <img class="room-img" src="./room.png?v=3" alt="소현이와 나비의 화이트톤 오피스텔 방" />
         <svg class="room-overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none">
           <!-- 창문 (날씨) -->
           <polygon class="hotspot" data-spot="window" points="70,220 350,80 350,480 70,580" />
@@ -414,10 +414,10 @@
       </div>
 
       <div class="room-hint-row">
-        <button class="spot-pill" data-spot="window">🪟 하늘색 창문</button>
+        <button class="spot-pill" data-spot="window">🪟 통창 블라인드</button>
         <button class="spot-pill active" data-spot="desk">💻 나비 책상</button>
         <button class="spot-pill" data-spot="shelf">💡 무드등 선반</button>
-        <button class="spot-pill" data-spot="display">🧸 피규어 장식장</button>
+        <button class="spot-pill" data-spot="display">🧸 빌트인 장식장</button>
       </div>
 
       <div class="navi-pill" id="naviBubble">
