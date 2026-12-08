@@ -1,18 +1,19 @@
 {
-  "updatedAt": "2026-12-08 05:35 KST",
+  "updatedAt": "2026-12-09 05:35 KST",
   "weather": {
-    "location": "순천 왕지동·조례동",
-    "summary": "오전 이슬비 후 흐림 · 10~14°C",
-    "air": "미세먼지 좋음 · 초미세먼지 보통",
-    "note": "오전 7~8시 이슬비(56%), 낮에는 비 그치고 흐림"
+    "location": "순천 조례동",
+    "summary": "하루 종일 이슬비 · 7~10°C",
+    "air": "미세먼지·초미세먼지 좋음",
+    "note": "출근길부터 낮까지 이슬비(65~70%), 밤에는 7°C로 쌀쌀해져요"
   },
   "urgent": [
     {
       "id": "google-one",
-      "badge": "D-1 · 내일(12/9) 마감",
+      "badge": "D-DAY · 오늘(12/9) 마감",
       "title": "Google One 200GB 결제 수단 변경",
-      "detail": "어제 최종 알림 수신! 카카오페이 3,700원 결제 거부 · 현재 133.55GB 사용 중이라 내일(12/9) 넘기면 Gmail·포토·드라이브가 막혀요.",
-      "actionLabel": "나비에게 결제 변경 맡기기"
+      "detail": "어제 저녁 '구독이 취소됩니다' 재안내! 오늘 안 바꾸면 133.55GB 사용 중인 지메일·포토·드라이브가 막혀요.",
+      "link": "https://play.google.com/store/paymentmethods",
+      "actionLabel": "결제 수단 바로 바꾸기"
     },
     {
       "id": "google-security",
@@ -110,7 +111,7 @@
         {
           "title": "교육부 <특별하게> 설문 발표",
           "status": "12/11 (금) 14:00 재확인",
-          "meta": "설문 기간 오늘(12/8)까지 연장 · 금요일 발표 재확인 예정",
+          "meta": "금요일 발표 재확인 예정",
           "priority": "normal"
         },
         {
@@ -175,10 +176,10 @@
     }
   ],
   "checklist": [
-    { "id": "chk1", "text": "Google One 결제 수단 내일(12/9) 전 변경하기", "done": false },
+    { "id": "chk1", "text": "Google One 결제 수단 오늘(12/9) 꼭 변경하기!", "done": false },
     { "id": "chk2", "text": "구글 계정 보안 알림 확인 & 비번 변경", "done": false },
     { "id": "chk3", "text": "고메스퀘어 12/28 예약 시각 나비한테 알려주기", "done": false },
     { "id": "chk4", "text": "송년회 트로피 W5C0696 수량·상 이름 정하기", "done": false },
-    { "id": "chk5", "text": "오늘 11:59 전 월요일치 네이버페이 럭키볼 확인", "done": false }
+    { "id": "chk5", "text": "오늘 11:59 전 화요일치 네이버페이 럭키볼 확인", "done": false }
   ]
 }
