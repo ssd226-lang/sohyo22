@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026-12-09 05:35 KST",
+  "updatedAt": "2026-12-10 05:35 KST",
   "weather": {
-    "location": "순천 조례동",
-    "summary": "하루 종일 이슬비 · 7~10°C",
+    "location": "순천 왕지동",
+    "summary": "오후 2시까지 비·이슬비 · 6~10°C",
     "air": "미세먼지·초미세먼지 좋음",
-    "note": "출근길부터 낮까지 이슬비(65~70%), 밤에는 7°C로 쌀쌀해져요"
+    "note": "오전 9~10시 비(76~82%) 내리다 오후 3시부터 차차 흐림으로 개어요"
   },
   "urgent": [
     {
       "id": "google-one",
-      "badge": "D-DAY · 오늘(12/9) 마감",
-      "title": "Google One 200GB 결제 수단 변경",
-      "detail": "어제 저녁 '구독이 취소됩니다' 재안내! 오늘 안 바꾸면 133.55GB 사용 중인 지메일·포토·드라이브가 막혀요.",
+      "badge": "멤버십 종료됨 · 재구독 필요",
+      "title": "Google One 200GB 종료 (포토·Drive 중단)",
+      "detail": "어제(12/9) 기한이 지나 멤버십이 종료됐어요(133.62GB 사용 중). 포토·드라이브 백업은 중단됐고 지메일 송수신도 약 1/7 막혀요. 체크카드로 재구독 추천!",
       "link": "https://play.google.com/store/paymentmethods",
-      "actionLabel": "결제 수단 바로 바꾸기"
+      "actionLabel": "결제 수단 갱신·재구독"
     },
     {
       "id": "google-security",
@@ -70,9 +70,9 @@
           "priority": "medium"
         },
         {
-          "title": "월 구독료 현황 (총 41,580원)",
-          "status": "유지 중",
-          "meta": "ChatGPT Plus 29,000 · Google One 3,700 · 배민클럽 1,990 · 톡클라우드 990 (쿠팡·카카오 해지로 12,790원 절감)",
+          "title": "월 구독료 현황 (총 37,880원 + Google One 종료)",
+          "status": "Google One 중단됨",
+          "meta": "ChatGPT Plus 29,000 · 배민클럽 1,990 · 톡클라우드 990 (Google One 3,700원 재구독 필요)",
           "priority": "normal"
         },
         {
@@ -155,6 +155,12 @@
       "color": "#F15BB5",
       "items": [
         {
+          "title": "크리스마스 레드·그린 커플 파자마",
+          "status": "2종 중 선택 대기",
+          "meta": "오셀픽 버밍엄(에이블리 약 2.5만/벌, L·XL) vs 소프라움앤 2PACK(29CM 89,600원)",
+          "priority": "high"
+        },
+        {
           "title": "러브모날 코디 3종 (네이버 장바구니)",
           "status": "선택 대기",
           "meta": "쿠폰 적용 96,000원 · 12월 구매 또는 1~2벌만 추리기",
@@ -176,10 +182,10 @@
     }
   ],
   "checklist": [
-    { "id": "chk1", "text": "Google One 결제 수단 오늘(12/9) 꼭 변경하기!", "done": false },
-    { "id": "chk2", "text": "구글 계정 보안 알림 확인 & 비번 변경", "done": false },
-    { "id": "chk3", "text": "고메스퀘어 12/28 예약 시각 나비한테 알려주기", "done": false },
-    { "id": "chk4", "text": "송년회 트로피 W5C0696 수량·상 이름 정하기", "done": false },
-    { "id": "chk5", "text": "오늘 11:59 전 화요일치 네이버페이 럭키볼 확인", "done": false }
+    { "id": "chk1", "text": "Google One 200GB 체크카드로 재구독하기 (1/7 지메일 차단 전)", "done": false },
+    { "id": "chk2", "text": "크리스마스 커플 파자마(오셀픽 vs 소프라움앤) 고르기", "done": false },
+    { "id": "chk3", "text": "구글 계정 보안 알림 확인 & 비번 변경", "done": false },
+    { "id": "chk4", "text": "고메스퀘어 12/28 예약 시각 나비한테 알려주기", "done": false },
+    { "id": "chk5", "text": "오늘 11:59 전 수요일치 네이버페이 럭키볼 확인", "done": false }
   ]
 }
