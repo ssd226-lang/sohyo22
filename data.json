@@ -1,27 +1,27 @@
 {
-  "updatedAt": "2026-12-10 05:35 KST",
+  "updatedAt": "2026-12-11 05:35 KST",
   "weather": {
-    "location": "순천 왕지동",
-    "summary": "오후 2시까지 비·이슬비 · 6~10°C",
+    "location": "순천 조례동",
+    "summary": "비 없이 구름 조금 · 4~11°C",
     "air": "미세먼지·초미세먼지 좋음",
-    "note": "오전 9~10시 비(76~82%) 내리다 오후 3시부터 차차 흐림으로 개어요"
+    "note": "강수확률 0%로 종일 맑거나 구름 조금, 아침·밤은 4~6°C로 쌀쌀해요"
   },
   "urgent": [
     {
       "id": "google-one",
-      "badge": "멤버십 종료됨 · 재구독 필요",
+      "badge": "멤버십 종료됨 · 1/8 지메일 차단",
       "title": "Google One 200GB 종료 (포토·Drive 중단)",
-      "detail": "어제(12/9) 기한이 지나 멤버십이 종료됐어요(133.62GB 사용 중). 포토·드라이브 백업은 중단됐고 지메일 송수신도 약 1/7 막혀요. 체크카드로 재구독 추천!",
+      "detail": "133.62GB 사용 중이라 포토·드라이브 백업이 멈췄고, 2027.1.8부터 지메일 송수신도 막혀요. 100GB(2,400원) 안내도 왔지만 용량이 넘어 200GB(3,700원) 체크카드 재구독이 필요해요.",
       "link": "https://play.google.com/store/paymentmethods",
       "actionLabel": "결제 수단 갱신·재구독"
     },
     {
       "id": "google-security",
       "badge": "보안 확인",
-      "title": "구글 새벽 로그인 시도 차단 확인",
-      "detail": "12/5 01:13 비밀번호를 쓴 로그인 시도가 차단됐어요. 아직 미확인 상태니 활동 기록 확인 후 비번 변경 권장.",
-      "link": "https://myaccount.google.com/notifications",
-      "actionLabel": "계정 활동 확인"
+      "title": "구글 보안 · 어제 내 기기 허브 위치 조회",
+      "detail": "어제(12/10) 11:28 내 기기 허브 위치 조회 알림이 떴고 12/5 로그인 시도 차단 알림도 아직 미확인이에요. 기기 활동에서 낯선 세션 로그아웃·비번 변경 권장!",
+      "link": "https://myaccount.google.com/device-activity",
+      "actionLabel": "기기 활동 확인"
     }
   ],
   "categories": [
@@ -92,7 +92,7 @@
         {
           "title": "매일 12:01 네이버페이 럭키볼",
           "status": "진행 중",
-          "meta": "어제분 오늘 11:59 마감 · 매일 낮 알림 전송",
+          "meta": "목요일분 오늘 11:59 마감 · 매일 낮 알림 전송",
           "link": "https://m.site.naver.com/1Pt7t",
           "priority": "normal"
         },
@@ -110,9 +110,9 @@
         },
         {
           "title": "교육부 <특별하게> 설문 발표",
-          "status": "12/11 (금) 14:00 재확인",
-          "meta": "금요일 발표 재확인 예정",
-          "priority": "normal"
+          "status": "오늘(12/11 금) 14:00 재확인",
+          "meta": "오늘 오후 발표 재확인 예정",
+          "priority": "high"
         },
         {
           "title": "메가MGC커피 기프티콘 2잔",
@@ -182,10 +182,10 @@
     }
   ],
   "checklist": [
-    { "id": "chk1", "text": "Google One 200GB 체크카드로 재구독하기 (1/7 지메일 차단 전)", "done": false },
-    { "id": "chk2", "text": "크리스마스 커플 파자마(오셀픽 vs 소프라움앤) 고르기", "done": false },
-    { "id": "chk3", "text": "구글 계정 보안 알림 확인 & 비번 변경", "done": false },
+    { "id": "chk1", "text": "Google One 200GB 체크카드로 재구독하기 (1/8 지메일 차단 전)", "done": false },
+    { "id": "chk2", "text": "구글 기기 활동 확인 · 낯선 로그인 끊고 비번 변경하기", "done": false },
+    { "id": "chk3", "text": "크리스마스 커플 파자마(오셀픽 vs 소프라움앤) 고르기", "done": false },
     { "id": "chk4", "text": "고메스퀘어 12/28 예약 시각 나비한테 알려주기", "done": false },
-    { "id": "chk5", "text": "오늘 11:59 전 수요일치 네이버페이 럭키볼 확인", "done": false }
+    { "id": "chk5", "text": "오늘 11:59 전 목요일치 네이버페이 럭키볼 확인", "done": false }
   ]
 }
