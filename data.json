@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-12 05:35 KST",
+  "updatedAt": "2026-12-13 05:35 KST",
   "weather": {
     "location": "순천 조례동",
-    "summary": "대체로 맑음 · 3~11°C",
-    "air": "미세먼지 좋음 · 초미세먼지 좋음~보통",
-    "note": "강수확률 0%로 맑고 낮엔 11°C로 포근해요. 내일(일)부터 이슬비 소식이 있어요"
+    "summary": "오후 4시부터 이슬비·밤 비 · 5~11°C",
+    "air": "미세먼지·초미세먼지 좋음",
+    "note": "낮 3시까진 흐리기만 하다 오후 4시부터 이슬비, 밤엔 비(81%)가 와요. 외출 시 우산 챙기세요!"
   },
   "urgent": [
     {
@@ -17,11 +17,11 @@
     },
     {
       "id": "google-security",
-      "badge": "보안 확인",
-      "title": "구글 보안 · 어제 OpenAI·Lovable 액세스 허용 등",
-      "detail": "어제(12/11) OpenAI 데이터 액세스 허용(14:39)과 Lovable Google 로그인(19:40) 알림이 왔고, 12/10 내 기기 허브 위치 조회·12/5 로그인 차단 알림도 미확인이에요. 본인이 한 게 아니라면 권한 해제·비번 변경이 필요해요.",
+      "badge": "보안·결제 확인",
+      "title": "어젯밤 YouTube 애플 결제 · 구글 보안 알림",
+      "detail": "어젯밤(12/12 21:20) 삼성폰인데 Apple App Store에서 YouTube 영화 'Tenet' 구매 영수증(주문 700002946641953)이 왔어요. 12/11 OpenAI·Lovable 연동, 12/10 위치 조회, 12/5 로그인 차단까지 미확인 상태니 꼭 확인해 보세요!",
       "link": "https://myaccount.google.com/security",
-      "actionLabel": "보안·연결 앱 확인"
+      "actionLabel": "보안·기기 활동 확인"
     }
   ],
   "categories": [
@@ -92,7 +92,7 @@
         {
           "title": "매일 12:01 네이버페이 럭키볼",
           "status": "진행 중",
-          "meta": "금요일분 오늘 11:59 마감 · 매일 낮 알림 전송",
+          "meta": "토요일분 오늘 11:59 마감 · 매일 낮 알림 전송",
           "link": "https://m.site.naver.com/1Pt7t",
           "priority": "normal"
         },
@@ -183,9 +183,9 @@
   ],
   "checklist": [
     { "id": "chk1", "text": "Google One 200GB 체크카드로 재구독하기 (1/8 지메일 차단 전)", "done": false },
-    { "id": "chk2", "text": "구글 보안(OpenAI·Lovable·기기 활동) 확인하고 낯선 세션 정리하기", "done": false },
+    { "id": "chk2", "text": "어젯밤 YouTube 'Tenet' 애플 결제 및 구글 보안(OpenAI·Lovable·기기) 확인하기", "done": false },
     { "id": "chk3", "text": "크리스마스 커플 파자마(오셀픽 vs 소프라움앤) 고르기", "done": false },
     { "id": "chk4", "text": "고메스퀘어 12/28 예약 시각 나비한테 알려주기", "done": false },
-    { "id": "chk5", "text": "오늘 11:59 전 금요일치 네이버페이 럭키볼 확인", "done": false }
+    { "id": "chk5", "text": "오늘 11:59 전 토요일치 네이버페이 럭키볼 확인", "done": false }
   ]
 }
