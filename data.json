@@ -1,27 +1,26 @@
 {
-  "updatedAt": "2026-12-14 05:55 KST",
+  "updatedAt": "2026-12-15 05:35 KST",
   "weather": {
-    "location": "순천 왕지동",
-    "summary": "구름 많음·오후 이슬비 가능 · 7~10°C",
+    "location": "순천 조례동",
+    "summary": "구름 많음·저녁 이슬비 가능 · 6~9°C",
     "air": "미세먼지·초미세먼지 좋음",
-    "note": "낮 2시~5시 사이 이슬비(30~35%)가 살짝 스칠 수 있어요. 기온은 어제랑 비슷하고 공기는 맑아요."
+    "note": "낮엔 구름만 많다가 저녁 7~8시쯤 이슬비가 살짝 스칠 수 있어요. 밤엔 비 확률이 조금 더 올라가니 늦게 들어가면 우산 챙기세요!"
   },
   "urgent": [
     {
-      "id": "google-one",
-      "badge": "멤버십 종료됨 · 1/8 지메일 차단",
-      "title": "Google One 200GB 종료 (포토·Drive 백업 중단)",
-      "detail": "오늘 새벽에도 포토 백업 중단 알림(868% 사용 중)이 왔어요. 어제 실적표 약 1,134장을 휴지통으로 옮겼지만 휴지통 비우기 전이라 용량은 아직 그대로예요. 체크카드 재구독(200GB 3,700원)이나 휴지통 비우기·용량 정리가 필요해요.",
-      "link": "https://play.google.com/store/paymentmethods",
-      "actionLabel": "결제 수단 갱신·재구독"
+      "id": "google-security",
+      "badge": "보안·로그인 확인",
+      "title": "오늘 새벽 SM-F971N 로그인 · Claude 연동 확인",
+      "detail": "오늘 새벽(00:42~00:46) 새 삼성 기기(SM-F971N) 첫 Google 로그인과 Claude Google 로그인 알림이 왔어요. 본인이 직접 세팅한 게 맞는지, 기존 미확인 건(seoul-life·YouTube 애플 결제·OpenAI·Lovable)도 같이 한 번 확인해 보세요.",
+      "link": "https://myaccount.google.com/security",
+      "actionLabel": "보안·기기 활동 확인"
     },
     {
-      "id": "google-security",
-      "badge": "보안·결제 확인",
-      "title": "seoul-life 로그인 · YouTube 애플 결제 · 구글 보안",
-      "detail": "어제(12/13 11:52) seoul-life-578fb 구글 로그인 공유, 12/12 Apple App Store YouTube 영화 'Tenet' 결제 영수증, 12/11 OpenAI·Lovable 연동, 12/10 기기 위치 조회, 12/5 로그인 차단까지 미확인 상태예요. 본인이 한 게 아니라면 꼭 확인해 보세요.",
-      "link": "https://myaccount.google.com/security",
-      "actionLabel": "보안·연결 앱 확인"
+      "id": "trophy-order",
+      "badge": "오늘 발주 권장",
+      "title": "송년회 시상식 트로피 W5C0696 주문 시기",
+      "detail": "12/28(월) 고메스퀘어 송년회용 칠넷상패 크리스탈 트로피(40,000원)가 연말 성수기라 오늘(12/15) 전후로 주문해야 제때 도착해요. 수량과 상 이름만 알려 주면 문구 초안부터 주문 준비까지 바로 해 둘게요.",
+      "actionLabel": "트로피 수량·문구 정하기"
     }
   ],
   "categories": [
@@ -32,15 +31,15 @@
       "color": "#FF8C42",
       "items": [
         {
-          "title": "고메스퀘어 순천점 예약 확정 (12/28 월)",
-          "status": "예약 시각 확인 대기",
-          "meta": "30명 단독 · 시각 알려주면 네이버 캘린더 등록",
+          "title": "시상식 트로피 W5C0696 (칠넷상패)",
+          "status": "오늘(12/15) 전후 발주 권장",
+          "meta": "40,000원 · 9×22×6cm · 수량과 상 이름 결정 필요",
           "priority": "high"
         },
         {
-          "title": "시상식 트로피 W5C0696 (칠넷상패)",
-          "status": "내일(12/15) 전후 발주 권장",
-          "meta": "40,000원 · 9×22×6cm · 수량과 상 이름 결정 필요",
+          "title": "고메스퀘어 순천점 예약 확정 (12/28 월)",
+          "status": "예약 시각 확인 대기",
+          "meta": "30명 단독 · 시각 알려주면 네이버 캘린더 등록",
           "priority": "high"
         },
         {
@@ -58,9 +57,15 @@
       "color": "#4EA8DE",
       "items": [
         {
+          "title": "Google One 200GB (월 3,700원)",
+          "status": "재구독 완료 (LG U+ 결제)",
+          "meta": "12/14 복구 · 200GB 중 약 128.2GB 사용 중 · 포토/지메일 정상",
+          "priority": "normal"
+        },
+        {
           "title": "구글 포토 회사 실적표 정리",
           "status": "약 1,134장 휴지통 이동 완료",
-          "meta": "30일 내 복원 가능 · 용량 확보 원하면 휴지통 비우기 필요",
+          "meta": "30일 내 복원 가능 · 이후 자동 영구 삭제",
           "priority": "normal"
         },
         {
@@ -68,12 +73,6 @@
           "status": "12/18 10:00 해지 확인 예정",
           "meta": "LG U+ 소액결제 · 12/21 자동갱신 전 체크",
           "priority": "medium"
-        },
-        {
-          "title": "월 구독료 현황 (총 37,880원 + Google One 종료)",
-          "status": "Google One 중단됨",
-          "meta": "ChatGPT Plus 29,000 · 배민클럽 1,990 · 톡클라우드 990 (Google One 3,700원 재구독 필요)",
-          "priority": "normal"
         },
         {
           "title": "번개장터 sohyo22 · 리빙데드돌 SIN",
@@ -92,22 +91,21 @@
         {
           "title": "매일 12:01 네이버페이 럭키볼",
           "status": "진행 중",
-          "meta": "일요일분 오늘 11:59 마감 · 매일 낮 알림 전송",
+          "meta": "월요일분 오늘 11:59 마감 · 매일 낮 알림 전송",
           "link": "https://m.site.naver.com/1Pt7t",
           "priority": "normal"
         },
         {
           "title": "연말 공공기관 경품 16건 응모 완료",
-          "status": "내일(12/15)부터 순차 발표",
-          "meta": "12/15 국무조정실, 12/16 질병청, 12/17 쌀력고사 등 1/7까지 자동 확인 예정",
+          "status": "오늘(12/15) 14:00 국무조정실 발표",
+          "meta": "12/15 국무조정실부터 12/16 질병청·12/17 쌀력고사 등 순차 확인 예정",
           "priority": "high"
         },
         {
-          "title": "양평톡톡 카톡 채널 추가 · 보훈부 이벤트",
-          "status": "오늘(12/14) 확인 필요",
-          "meta": "어제 응모한 양평톡톡은 카톡 채널 추가 필수 · 보훈부(naver.me/FsoLmcMg) 오늘 마감",
-          "link": "https://naver.me/FsoLmcMg",
-          "priority": "high"
+          "title": "양평톡톡 카톡 채널 친구 추가",
+          "status": "추첨 대상 조건",
+          "meta": "12/13 응모 완료 · 카톡에서 '양평톡톡' 채널 추가 필요",
+          "priority": "medium"
         },
         {
           "title": "메가MGC커피 기프티콘 2잔",
@@ -177,10 +175,10 @@
     }
   ],
   "checklist": [
-    { "id": "chk1", "text": "Google One 200GB 체크카드 재구독 또는 구글 포토 휴지통 비우기", "done": false },
-    { "id": "chk2", "text": "구글 보안(seoul-life·OpenAI·Lovable) 및 YouTube 'Tenet' 애플 결제 확인", "done": false },
-    { "id": "chk3", "text": "크리스마스 커플 파자마(오셀픽 vs 소프라움앤) 고르기", "done": false },
-    { "id": "chk4", "text": "오늘 11:59 전 일요일치 럭키볼 & 양평톡톡 카톡 채널 추가", "done": false },
-    { "id": "chk5", "text": "고메스퀘어 12/28 예약 시각 · 트로피 수량/문구 정하기", "done": false }
+    { "id": "chk1", "text": "새벽 SM-F971N · Claude 로그인 본인 확인하기", "done": false },
+    { "id": "chk2", "text": "송년회 트로피 W5C0696 수량·문구 나비한테 알려주기", "done": false },
+    { "id": "chk3", "text": "오늘 11:59 전 월요일치 네이버페이 럭키볼 확인", "done": false },
+    { "id": "chk4", "text": "크리스마스 커플 파자마(오셀픽 vs 소프라움앤) 고르기", "done": false },
+    { "id": "chk5", "text": "고메스퀘어 12/28 예약 시각 나비한테 알려주기", "done": false }
   ]
 }
