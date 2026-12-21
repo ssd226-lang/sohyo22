@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-21 05:35 KST",
+  "updatedAt": "2026-12-22 05:36 KST",
   "weather": {
     "location": "순천 왕지동",
-    "summary": "맑음 · -2~8°C",
+    "summary": "구름 조금 · 0~9°C",
     "air": "미세먼지·초미세먼지 좋음",
-    "note": "하루 종일 맑지만 출근길엔 -2°C(체감 -9°C)로 꽤 추워요. 낮엔 8°C까지 올라 일교차가 크니 따뜻하게 챙겨 입으세요!"
+    "note": "비 소식 없고 낮엔 9°C까지 오르지만 아침엔 0°C(체감 -2°C)로 쌀쌀해요. 저녁부턴 점점 흐려져요!"
   },
   "urgent": [
     {
@@ -76,15 +76,15 @@
         },
         {
           "title": "타인의 폰 프리미엄 (월 5,900원)",
-          "status": "오늘(12/21) 자동갱신 예정",
-          "meta": "LG U+ 소액결제 · 12:23 전후 갱신 예상 · 취소 메일 미확인",
-          "priority": "high"
+          "status": "12/21 해지 완료",
+          "meta": "Google Play 취소 확정 · 추가 자동갱신 없음",
+          "priority": "low"
         },
         {
           "title": "ChatGPT Plus (월 29,000원)",
-          "status": "내일(12/22) 갱신 예정",
-          "meta": "Google Play · LG U+ 결제 · 지난 달 11/22 갱신",
-          "priority": "medium"
+          "status": "오늘(12/22) 갱신 예정",
+          "meta": "Google Play · LG U+ 결제 · 오후 5:47 전후 예상",
+          "priority": "high"
         },
         {
           "title": "번개장터 sohyo22 · 리빙데드돌 SIN",
@@ -103,15 +103,15 @@
         {
           "title": "매일 12:01 네이버페이 럭키볼",
           "status": "진행 중",
-          "meta": "일요일분 오늘 11:59 마감 · 매일 낮 알림 전송",
+          "meta": "월요일분 오늘 11:59 마감 · 매일 낮 알림 전송",
           "link": "https://m.site.naver.com/1Pt7t",
           "priority": "normal"
         },
         {
           "title": "연말 공공기관 경품 16건 응모 완료",
-          "status": "오늘(12/21) 14:00 양평군·계양구 발표",
-          "meta": "오늘 오후 2시 양평톡톡 & 계양 관광 발표 확인 예정",
-          "priority": "high"
+          "status": "내일(12/23) 14:00 방송통계포털·잡월드 발표",
+          "meta": "12/21 양평군·계양구 개별 문자 확인 · 내일 오후 2시 발표 예정",
+          "priority": "medium"
         },
         {
           "title": "양평톡톡 카톡 채널 친구 추가",
@@ -189,8 +189,8 @@
   "checklist": [
     { "id": "chk1", "text": "구글 보안 알림(SM-F971N·YouTube 애플 결제 등) 본인 확인하기", "done": false },
     { "id": "chk2", "text": "송년회 트로피 W5C0696 수량·문구 나비한테 알려주기", "done": false },
-    { "id": "chk3", "text": "오늘 11:59 전 일요일치 네이버페이 럭키볼 확인", "done": false },
-    { "id": "chk4", "text": "오늘 자동갱신 전 타인의 폰 프리미엄 해지 여부 확인", "done": false },
-    { "id": "chk5", "text": "내일(12/22) ChatGPT Plus 갱신(29,000원) 체크", "done": false }
+    { "id": "chk3", "text": "오늘 11:59 전 월요일치 네이버페이 럭키볼 확인", "done": false },
+    { "id": "chk4", "text": "타인의 폰 프리미엄 해지 완료 확인", "done": true },
+    { "id": "chk5", "text": "오늘(12/22) ChatGPT Plus 갱신(29,000원) 체크", "done": false }
   ]
 }
