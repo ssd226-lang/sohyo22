@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2026-12-29 05:34 KST",
+  "updatedAt": "2026-12-30 05:35 KST",
   "weather": {
-    "location": "순천 왕지동",
-    "summary": "대체로 맑음 · -2~6°C",
-    "air": "미세먼지 좋음 · 초미세먼지 보통",
-    "note": "현재 0°C(체감 -3°C), 낮 최고 6°C로 맑고 괜찮아요. 내일(12/30)은 흐리고 12/31(목)엔 비 예보 있어요."
+    "location": "순천 조례동",
+    "summary": "흐림 · -3~6°C",
+    "air": "미세먼지 좋음 · 초미세먼지 좋음",
+    "note": "현재 -3°C(체감 -4°C), 낮 최고 6°C로 비 소식 없이 흐려요. 내일(12/31)은 이슬비, 새해 첫날(1/1)은 영하권 강풍과 눈날림 예보 있어요."
   },
   "urgent": [
     {
       "id": "google-security",
       "badge": "보안·로그인 확인",
-      "title": "SM-F971N · YouTube 애플 결제 등 구글 보안 확인",
-      "detail": "밤사이 신규 보안 알림은 없었지만, 어제 새벽 SM-F971N 첫 로그인·Claude 연동을 비롯해 YouTube Tenet 애플 결제·seoul-life·OpenAI·Lovable 알림이 아직 미확인이에요. 시간 날 때 한 번에 훑어보세요.",
-      "link": "https://myaccount.google.com/security",
+      "title": "12/28 Windows 새 로그인 등 구글 보안 확인",
+      "detail": "밤사이 신규 보안 알림은 없었지만, 12/28 Windows 기기 새 로그인 알림과 기존 SM-F971N·YouTube Tenet 애플 결제·Claude 연동 알림이 아직 미확인이에요. 본인 기기인지 확인해 보세요.",
+      "link": "https://myaccount.google.com/device-activity",
       "actionLabel": "보안·기기 활동 확인"
     },
     {
-      "id": "trophy-order",
-      "badge": "오늘 발주 추천",
-      "title": "송년회 시상식 트로피 W5C0696 주문",
-      "detail": "12/28(월) 고메스퀘어 송년회용 칠넷상패 크리스탈 트로피(40,000원) 발주 권장 시기가 지났어요. 연말 배송 밀리기 전에 수량과 상 이름만 알려 주면 문구부터 주문 준비까지 바로 해 둘게요.",
-      "actionLabel": "트로피 수량·문구 정하기"
+      "id": "koreanair-mileage",
+      "badge": "계정 통합",
+      "title": "대한항공·아시아나 마일리지 전환 신청 안내",
+      "detail": "12/28 메일로 스카이패스-아시아나클럽 계정 통합이 끝났어요. 마일리지를 합쳐 쓰려면 마이페이지에서 별도 전환 신청(탑승 1:1, 제휴 1:0.82)이 필요해요.",
+      "actionLabel": "마일리지 전환 확인"
     }
   ],
   "categories": [
@@ -103,13 +103,13 @@
         {
           "title": "매일 12:01 네이버페이 럭키볼",
           "status": "진행 중",
-          "meta": "월요일분 오늘 11:59 마감 · 매일 낮 알림 전송",
+          "meta": "화요일분 오늘 11:59 마감 · 매일 낮 알림 전송",
           "link": "https://m.site.naver.com/1Pt7t",
           "priority": "normal"
         },
         {
           "title": "연말 공공기관 경품 16건 응모 완료",
-          "status": "오늘(12/29) NIA 원-윈도우 발표 예정",
+          "status": "NIA 원-윈도우 발표 확인 대기",
           "meta": "12/28 행안부 착한가격업소 미당첨 · 다음 확인 2027-01-07 한전 2차",
           "priority": "medium"
         },
@@ -187,9 +187,9 @@
     }
   ],
   "checklist": [
-    { "id": "chk1", "text": "구글 보안 알림(SM-F971N·YouTube 애플 결제 등) 본인 확인하기", "done": false },
-    { "id": "chk2", "text": "송년회 트로피 W5C0696 수량·문구 나비한테 알려주기", "done": false },
-    { "id": "chk3", "text": "오늘 11:59 전 월요일치 네이버페이 럭키볼 확인", "done": false },
+    { "id": "chk1", "text": "구글 보안 알림(12/28 Windows 새 로그인 등) 본인 확인하기", "done": false },
+    { "id": "chk2", "text": "대한항공·아시아나 마일리지 전환 신청 여부 결정", "done": false },
+    { "id": "chk3", "text": "오늘 11:59 전 화요일치 네이버페이 럭키볼 확인", "done": false },
     { "id": "chk4", "text": "타인의 폰 프리미엄 해지 완료 확인", "done": true },
     { "id": "chk5", "text": "ChatGPT Plus(29,000원) 12/22 갱신 영수증 확인", "done": true }
   ]
