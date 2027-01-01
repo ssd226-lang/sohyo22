@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2027-01-01 05:33 KST",
+  "updatedAt": "2027-01-02 05:33 KST",
   "weather": {
     "location": "순천 조례동",
-    "summary": "강풍 · 눈날림 · -6~1°C",
+    "summary": "구름 많음 · 낮 눈날림 · -3~3°C",
     "air": "미세먼지 좋음 · 초미세먼지 좋음",
-    "note": "현재 -4°C(체감 -15°C), 낮 최고 1°C로 종일 바람이 강하고 매우 추워요. 눈날림 예보도 있어요."
+    "note": "현재 -1°C(체감 -8°C), 낮 최고 3°C. 오후 1시쯤 눈날림·오후 바람 약간 강함 예보가 있어요."
   },
   "urgent": [
     {
       "id": "google-security",
       "badge": "보안·로그인 확인",
-      "title": "12/28 Windows 새 로그인 등 구글 보안 확인",
-      "detail": "밤사이 신규 보안 알림은 없었지만, 12/28 Windows 기기 새 로그인 알림과 기존 SM-F971N·YouTube Tenet 애플 결제·Claude 연동 알림이 아직 미확인이에요. 본인 기기인지 확인해 보세요.",
+      "title": "12/31 2단계 인증 번호 삭제 · 12/28 Windows 로그인",
+      "detail": "밤사이 추가 보안 알림은 없었지만, 12/31 2단계 인증 전화번호 삭제와 12/28 Windows 기기 새 로그인 알림이 아직 미확인이에요. 본인 작업이 맞는지 꼭 확인해 보세요.",
       "link": "https://myaccount.google.com/device-activity",
       "actionLabel": "보안·기기 활동 확인"
     },
@@ -103,7 +103,7 @@
         {
           "title": "매일 12:01 네이버페이 럭키볼",
           "status": "진행 중",
-          "meta": "목요일분 오늘 11:59 마감 · 매일 낮 알림 전송",
+          "meta": "금요일분 오늘 11:59 마감 · 매일 낮 알림 전송",
           "link": "https://m.site.naver.com/1Pt7t",
           "priority": "normal"
         },
@@ -189,7 +189,7 @@
   "checklist": [
     { "id": "chk1", "text": "구글 보안 알림(12/31 2단계 인증 번호 삭제 등) 본인 확인하기", "done": false },
     { "id": "chk2", "text": "1/1 새벽 Play 결제(플링 7,500원) 확인", "done": false },
-    { "id": "chk3", "text": "오늘 11:59 전 목요일치 네이버페이 럭키볼 확인", "done": false },
+    { "id": "chk3", "text": "오늘 11:59 전 금요일치 네이버페이 럭키볼 확인", "done": false },
     { "id": "chk4", "text": "타인의 폰 프리미엄 해지 완료 확인", "done": true },
     { "id": "chk5", "text": "ChatGPT Plus(29,000원) 12/22 갱신 영수증 확인", "done": true }
   ]
